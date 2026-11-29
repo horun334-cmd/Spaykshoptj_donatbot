@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Fire Донат — Тоҷикистон</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #12141c;
+      color: #ffffff;
+      margin: 0;
+      padding: 16px;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 6px;
+    }
+    .sub {
+      font-size: 13px;
+      color: #a0a8c0;
+      margin-bottom: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: #1d2130;
+      border: 1px solid #2d3348;
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+    }
+    .card.active {
+      border-color: #00b894;
+      background: #182b2a;
+    }
+    .pack-title {
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .price {
+      color: #55efc4;
+      font-size: 15px;
+      font-weight: bold;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      margin: 12px 0 6px;
+      color: #d0d7ec;
+    }
+    input, select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid #2d3348;
+      background: #1d2130;
+      color: #ffffff;
+      font-size: 14px;
+    }
+    .btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: #00b894;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #8f98b2;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>💎 Free Fire — Донат (TJS)</h1>
+  <div class="sub">Танҳо Player ID лозим аст. Пароли аккаунт талаб карда намешавад.</div>
+
+  <div class="grid" id="packs">
+    <div class="card active" data-pack="90 алмос (Ҳафтаина Lite)" data-price="4.4">
+      <div class="pack-title">90 алмос (Lite)</div>
+      <div class="price">4.4 сомонӣ</div>
+    </div>
+    <div class="card" data-pack="110 алмос" data-price="9.0">
+      <div class="pack-title">110 алмос</div>
+      <div class="price">9.0 сомонӣ</div>
+    </div>
+    <div class="card" data-pack="430 алмос (Ҳафтаина)" data-price="18.0">
+      <div class="pack-title">430 алмос (Ҳафт.)</div>
+      <div class="price">18.0 сомонӣ</div>
+    </div>
+    <div class="card" data-pack="341 алмос" data-price="27.5">
+      <div class="pack-title">341 алмос</div>
+      <div class="price">27.5 сомонӣ</div>
+    </div>
+    <div class="card" data-pack="572 алмос" data-price="44.5">
+      <div class="pack-title">572 алмос</div>
+      <div class="price">44.5 сомонӣ</div>
+    </div>
+    <div class="card" data-pack="1900 алмос (Моҳона)" data-price="64.0">
+      <div class="pack-title">1900 алмос (Моҳ.)</div>
+      <div class="price">64.0 сомонӣ</div>
+    </div>
+    <div class="card" data-pack="1166 алмос" data-price="89.0">
+      <div class="pack-title">1166 алмос</div>
+      <div class="price">89.0 сомонӣ</div>
+    </div>
+    <div class="card" data-pack="2398 алмос" data-price="178.0">
+      <div class="pack-title">2398 алмос</div>
+      <div class="price">178.0 сомонӣ</div>
+    </div>
+  </div>
+
+  <label for="playerId">Player ID-и шумо дар Free Fire</label>
+  <input type="text" id="playerId" placeholder="Масалан: 1234567890" inputmode="numeric" />
+
+  <label for="payment">Усули пардохт</label>
+  <select id="payment">
+    <option value="Корти Милли">Корти Миллӣ</option>
+    <option value="Alif">Alif</option>
+    <option value="Dushanbe City">Dushanbe City</option>
+  </select>
+
+  <button class="btn" id="buyBtn">Фармоиш додан</button>
+  <div class="note">Пас аз пахш кардан чат бо дархост барои пардохт ва гузаронидан кушода мешавад</div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    let selectedPack = "90 алмос (Ҳафтаина Lite)";
+    let selectedPrice = "4.4";
+
+    document.querySelectorAll(".card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".card").forEach((c) => c.classList.remove("active"));
+        card.classList.add("active");
+        selectedPack = card.dataset.pack;
+        selectedPrice = card.dataset.price;
+      });
+    });
+
+    document.getElementById("buyBtn").addEventListener("click", () => {
+      const playerId = document.getElementById("playerId").value.trim();
+      const payment = document.getElementById("payment").value;
+
+      if (!playerId) {
+        alert("Player ID-и худро ворид кунед!");
+        return;
+      }
+
+      const text =
+        `Салом! Мехоҳам донати Free Fire харидорӣ кунам:\n` +
+        `• Пакет: ${selectedPack}\n` +
+        `• Нарх: ${selectedPrice} сомонӣ\n` +
+        `• Player ID: ${playerId}\n` +
+        `• Пардохт: ${payment}`;
+
+      // Ба ҷойи 'ваш_менеджер' юзернейми худро дар Telegram бе @ нависед
+      const managerUsername = "dabirjan";
+      const shareUrl = `https://t.me/${@dabirjan}?text=${encodeURIComponent(text)}`;
+
+      if (tg && typeof tg.openTelegramLink === "function") {
+        tg.openTelegramLink(shareUrl);
+      } else {
+        window.open(shareUrl, "_blank");
+      }
+    });
+  </script>
+</body>
+  </html>
+  
