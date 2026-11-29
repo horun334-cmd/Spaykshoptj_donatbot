@@ -1,0 +1,147 @@
+import asyncio
+import os
+import sqlite3
+from datetime import datetime
+from aiohttp import web
+from aiogram import Bot, Dispatcher, F, Router
+from aiogram.types import (
+    Message,
+    CallbackQuery,
+    InlineKeyboardMarkup,
+    InlineKeyboardButton,
+    BufferedInputFile,
+)
+from aiogram.filters import CommandStart
+
+# === НАСТРОЙКИ ===
+BOT_TOKEN = os.getenv("BOT_TOKEN", "ВАШ_ТОКЕН_ОТ_BOTFATHER")
+ADMIN_CHAT_ID = 8898889320
+WEBAPP_URL = "https://horun334-cmd.github.io/Spaykshop/"
+HOST = "0.0.0.0"
+PORT = int(os.getenv("PORT", "8080"))
+
+bot = Bot(token=BOT_TOKEN)
+dp = Dispatcher()
+router = Router()
+dp.include_router(router)
+
+# === БАЗА ДАННЫХ (SQLite) ===
+conn = sqlite3.connect("spikeshop.db", check_same_thread=False)
+cur = conn.cursor()
+
+cur.executescript("""
+CREATE TABLE IF NOT EXISTS users (
+    tg_id INTEGER PRIMARY KEY,
+    username TEXT DEFAULT '',
+    full_name TEXT DEFAULT 'Игрок Free Fire',
+    balance REAL DEFAULT 0.0,
+    spent REAL DEFAULT 0.0,
+    ff_uid TEXT DEFAULT '',
+    ff_nick TEXT DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS topups (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    tg_id INTEGER,
+    method TEXT,
+    amount REAL,
+    receipt_name TEXT,
+    status TEXT DEFAULT 'pending',
+    created_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    tg_id INTEGER,
+    ff_uid TEXT,
+    ff_nick TEXT,
+    item_title TEXT,
+    price REAL,
+    status TEXT DEFAULT 'created',
+    created_at TEXT
+);
+""")
+conn.commit()
+
+
+def ensure_user(tg_id: int, username: str = "", full_name: str = "Игрок Free Fire"):
+    cur.execute("SELECT tg_id FROM users WHERE tg_id = ?", (tg_id,))
+    row = cur.fetchone()
+    if not row:
+        cur.execute(
+            "INSERT INTO users (tg_id, username, full_name) VALUES (?, ?, ?)",
+            (tg_id, username or "", full_name or "Игрок Free Fire"),
+        )
+        conn.commit()
+    elif full_name or username:
+        cur.execute(
+            "UPDATE users SET username = COALESCE(NULLIF(?, ''), username), full_name = COALESCE(NULLIF(?, ''), full_name) WHERE tg_id = ?",
+            (username, full_name, tg_id),
+        )
+        conn.commit()
+
+
+def get_user_state(tg_id: int) -> dict:
+    ensure_user(tg_id)
+    cur.execute(
+        "SELECT tg_id, username, full_name, balance, spent, ff_uid, ff_nick FROM users WHERE tg_id = ?",
+        (tg_id,),
+    )
+    u = cur.fetchone()
+
+    history = []
+    cur.execute(
+        "SELECT id, method, amount, receipt_name, status, created_at FROM topups WHERE tg_id = ? ORDER BY id DESC LIMIT 20",
+        (tg_id,),
+    )
+    for tid, method, amount, rname, status, dt in cur.fetchall():
+        status_ru = {
+            "pending": "На проверке у админа",
+            "approved": "Зачислено на баланс",
+            "rejected": "Отклонено",
+        }.get(status, status)
+        history.append({
+            "title": f"Пополнение #{tid} ({method})",
+            "meta": f"{dt} • {rname}",
+            "status": status_ru,
+            "amount": float(amount),
+            "plus": True,
+        })
+
+    cur.execute(
+        "SELECT id, item_title, price, ff_uid, ff_nick, status, created_at FROM orders WHERE tg_id = ? ORDER BY id DESC LIMIT 20",
+        (tg_id,),
+    )
+    for oid, title, price, uid, nick, status, dt in cur.fetchall():
+        status_ru = {
+            "created": "Оплачено • В обработке",
+            "done": "Выполнено ✓",
+        }.get(status, status)
+        history.append({
+            "title": f"Заказ #{oid}: {title}",
+            "meta": f"{dt} • UID {uid} ({nick})",
+            "status": status_ru,
+            "amount": float(price),
+            "plus": False,
+        })
+
+    return {
+        "tg_id": u[0],
+        "username": u[1],
+        "full_name": u[2],
+        "balance": round(float(u[3]), 2),
+        "spent": round(float(u[4]), 2),
+        "uid": u[5],
+        "nick": u[6],
+        "uidOk": bool(u[5] and u[6]),
+        "history": history,
+    }
+
+
+@router.message(CommandStart())
+async def cmd_start(message: Message):
+    ensure_user(
+        message.from_user.id,
+        message.from_user.username or "",
+        message.from_user.full_name or "Игрок Free Fire",
+    )
