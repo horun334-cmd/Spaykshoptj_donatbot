@@ -14,7 +14,7 @@ from aiogram.types import (
 from aiogram.filters import CommandStart
 
 # === НАСТРОЙКИ ===
-BOT_TOKEN = os.getenv("BOT_TOKEN", "ВАШ_ТОКЕН_ОТ_BOTFATHER")
+BOT_TOKEN = os.getenv("BOT_TOKEN", "9178744753:AAG1lMjESJSXnVWe0iAg17djCg9cD-e_SWo")
 ADMIN_CHAT_ID = 8898889320
 WEBAPP_URL = "https://horun334-cmd.github.io/Spaykshop/"
 HOST = "0.0.0.0"
