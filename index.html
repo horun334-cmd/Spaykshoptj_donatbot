@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>FF Top-Up TJS — Mini App</title>
+  <title>spikeshop.tj — Anime Free Fire Top-Up</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;0,900;1,800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0e17;
-      --surface: #131826;
-      --surface-2: #1b2236;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f3f6ff;
-      --muted: #8e99b5;
-      --accent: #ff6a00;
-      --accent-2: #ffb300;
-      --cyan: #00e5ff;
-      --success: #16c784;
-      --danger: #ff4d4f;
-      --radius: 16px;
+      --bg-deep: #070612;
+      --bg-card: rgba(18, 15, 38, 0.82);
+      --bg-card-2: rgba(29, 24, 58, 0.92);
+      --neon-pink: #ff2a85;
+      --neon-cyan: #00f0ff;
+      --neon-purple: #9d4edd;
+      --neon-gold: #ffbe0b;
+      --neon-green: #00f59b;
+      --text-main: #ffffff;
+      --text-muted: #a6a2c7;
+      --border-glow: rgba(0, 240, 255, 0.25);
     }
 
     * {
@@ -28,684 +30,127 @@
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background:
-        radial-gradient(circle at 15% 0%, rgba(255, 106, 0, 0.18), transparent 45%),
-        radial-gradient(circle at 85% 10%, rgba(0, 229, 255, 0.12), transparent 40%),
-        var(--bg);
-      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 104px;
+      overflow-x: hidden;
+      padding-bottom: 112px;
     }
 
-    .app {
-      max-width: 520px;
-      margin: 0 auto;
-      padding: 14px 14px 24px;
-    }
-
-    /* Header */
-    .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      background: rgba(19, 24, 38, 0.85);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 14px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 16px;
-      color: #0b0e17;
-      box-shadow: 0 6px 20px rgba(255, 106, 0, 0.35);
-    }
-
-    .brand-title {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .region-pill {
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(0, 229, 255, 0.12);
-      border: 1px solid rgba(0, 229, 255, 0.28);
-      color: var(--cyan);
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    /* UID Card */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .card-title {
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .uid-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .input {
-      flex: 1;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 15px;
-      font-weight: 600;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .input:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15);
-    }
-
-    .btn-check {
-      background: linear-gradient(135deg, #00c6ff, #0072ff);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 0 16px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.12s, opacity 0.2s;
-    }
-
-    .btn-check:active {
-      transform: scale(0.97);
-    }
-
-    .btn-check:disabled {
-      opacity: 0.6;
-    }
-
-    .nick-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 13px;
-    }
-
-    .nick-box.ok {
-      display: flex;
-      background: rgba(22, 199, 132, 0.12);
-      border: 1px solid rgba(22, 199, 132, 0.35);
-      color: #8ef5c8;
-    }
-
-    .nick-box.err {
-      display: flex;
-      background: rgba(255, 77, 79, 0.12);
-      border: 1px solid rgba(255, 77, 79, 0.35);
-      color: #ffa3a4;
-    }
-
-    /* Tabs */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      background: var(--surface);
-      padding: 6px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
-
-    .tab {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 10px 8px;
-      border-radius: 11px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .tab.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #0b0e17;
-      box-shadow: 0 4px 14px rgba(255, 106, 0, 0.3);
-    }
-
-    /* Grid of Items */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .item {
-      position: relative;
-      text-align: left;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      cursor: pointer;
-      transition: transform 0.14s, border-color 0.2s, background 0.2s;
-      color: var(--text);
-    }
-
-    .item:active {
-      transform: scale(0.98);
-    }
-
-    .item.selected {
-      border-color: var(--accent);
-      background: linear-gradient(180deg, rgba(255, 106, 0, 0.16), rgba(19, 24, 38, 0.95));
-      box-shadow: 0 8px 24px rgba(255, 106, 0, 0.18);
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 3px 7px;
-      border-radius: 999px;
-      background: rgba(255, 179, 0, 0.16);
-      color: var(--accent-2);
-      margin-bottom: 8px;
-    }
-
-    .item-name {
-      font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .item-desc {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 10px;
-      min-height: 30px;
-    }
-
-    .item-price {
-      font-size: 16px;
-      font-weight: 900;
-      color: var(--cyan);
-    }
-
-    /* Banks */
-    .banks {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .bank-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1.5px solid var(--border);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .bank-btn.active {
-      border-color: var(--success);
-      background: rgba(22, 199, 132, 0.14);
-    }
-
-    .requisites {
-      background: var(--surface-2);
-      border: 1px dashed rgba(255, 255, 255, 0.2);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .copy-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 8px;
-      padding: 8px 10px;
-      background: var(--bg);
-      border-radius: 10px;
-      font-family: monospace;
-      font-size: 13px;
-    }
-
-    .btn-mini {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Receipt Upload */
-    .upload-box {
-      display: block;
-      border: 1.5px dashed rgba(0, 229, 255, 0.45);
-      background: rgba(0, 229, 255, 0.05);
-      border-radius: 14px;
-      padding: 16px;
-      text-align: center;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .upload-box:hover {
-      background: rgba(0, 229, 255, 0.1);
-    }
-
-    .upload-box input[type="file"] {
-      display: none;
-    }
-
-    .preview-wrap {
-      margin-top: 12px;
-      display: none;
-    }
-
-    .preview-wrap img {
-      width: 100%;
-      max-height: 220px;
-      object-fit: contain;
-      border-radius: 12px;
-      background: #07090f;
-      border: 1px solid var(--border);
-    }
-
-    .check-status {
-      margin-top: 8px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      line-height: 1.45;
-    }
-
-    .check-status.warn {
-      background: rgba(255, 179, 0, 0.14);
-      border: 1px solid rgba(255, 179, 0, 0.35);
-      color: #ffd666;
-    }
-
-    .check-status.ok {
-      background: rgba(22, 199, 132, 0.14);
-      border: 1px solid rgba(22, 199, 132, 0.35);
-      color: #8ef5c8;
-    }
-
-    /* Sticky Bottom Bar */
-    .bottom-bar {
+    /* Animated Anime Background Orbs & Grid */
+    .bg-scene {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(11, 14, 23, 0.92);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      padding: 12px 14px;
-      z-index: 20;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 42, 133, 0.25), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(0, 240, 255, 0.22), transparent 44%),
+        radial-gradient(circle at 50% 85%, rgba(157, 78, 221, 0.24), transparent 50%),
+        #070612;
     }
 
-    .bottom-inner {
+    .bg-grid {
+      position: absolute;
+      inset: -50%;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 42, 133, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+      transform: perspective(500px) rotateX(45deg);
+      animation: gridMove 18s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { transform: perspective(500px) rotateX(45deg) translateY(0); }
+      100% { transform: perspective(500px) rotateX(45deg) translateY(36px); }
+    }
+
+    #sakuraCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
       max-width: 520px;
       margin: 0 auto;
+      padding: 14px 14px 28px;
+    }
+
+    /* Hero Banner — spikeshop.tj */
+    .hero {
+      position: relative;
+      border-radius: 22px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(35, 16, 62, 0.92), rgba(13, 22, 48, 0.92));
+      border: 1px solid rgba(255, 42, 133, 0.45);
+      box-shadow:
+        0 12px 35px rgba(255, 42, 133, 0.22),
+        inset 0 0 24px rgba(0, 240, 255, 0.14);
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
 
-    .summary-label {
-      font-size: 11px;
-      color: var(--muted);
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      transform: rotate(25deg);
+      animation: heroShine 5.5s infinite;
     }
 
-    .summary-val {
-      font-size: 16px;
-      font-weight: 900;
-      color: var(--text);
+    @keyframes heroShine {
+      0%, 60% { left: -60%; }
+      100% { left: 140%; }
     }
 
-    .btn-submit {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #0b0e17;
-      border: none;
-      border-radius: 13px;
-      padding: 13px 20px;
-      font-size: 14px;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(255, 106, 0, 0.35);
-    }
-
-    .toast {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-80px);
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--cyan);
-      padding: 10px 16px;
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 50;
-      transition: transform 0.25s ease;
-      white-space: nowrap;
+      background: rgba(255, 42, 133, 0.2);
+      border: 1px solid rgba(255, 42, 133, 0.5);
+      color: #ff85b8;
+      margin-bottom: 6px;
     }
 
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
-  </style>
-</head>
-<body>
-  <div id="toast" class="toast">Скопировано</div>
-
-  <div class="app">
-    <header class="header">
-      <div class="brand">
-        <div class="brand-badge">FF</div>
-        <div>
-          <div class="brand-title">Free Fire Top-Up</div>
-          <div class="brand-sub">Пополнение в сомони (TJS)</div>
-        </div>
-      </div>
-      <div class="region-pill">🇹🇯 TJS • СНГ</div>
-    </header>
-
-    <!-- 1. UID & Nickname -->
-    <section class="card">
-      <div class="card-title">
-        <span>1. ID игрока (UID)</span>
-        <span id="uidStatusText">Не проверен</span>
-      </div>
-      <div class="uid-row">
-        <input
-          id="uidInput"
-          class="input"
-          type="text"
-          inputmode="numeric"
-          maxlength="14"
-          placeholder="Введите ваш UID (например, 1849203841)"
-        />
-        <button id="checkUidBtn" class="btn-check" type="button">Найти</button>
-      </div>
-      <div id="nickBox" class="nick-box"></div>
-    </section>
-
-    <!-- 2. Tabs: Diamonds / Vouchers / Level Up -->
-    <nav class="tabs" aria-label="Категории товаров">
-      <button class="tab active" data-tab="diamonds" type="button">💎 Алмазы</button>
-      <button class="tab" data-tab="vouchers" type="button">🎟 Ваучеры</button>
-      <button class="tab" data-tab="level" type="button">⚡ Уровень</button>
-    </nav>
-
-    <section id="catalogGrid" class="grid"></section>
-
-    <!-- 3. Payment Methods (Tajikistan) -->
-    <section class="card">
-      <div class="card-title">
-        <span>2. Способ оплаты</span>
-        <span>Напрямую в TJS</span>
-      </div>
-      <div class="banks" id="banksList">
-        <button class="bank-btn active" data-bank="dc" type="button">
-          <span>🟦 DC Next</span>
-          <span>→</span>
-        </button>
-        <button class="bank-btn" data-bank="alif" type="button">
-          <span>🟩 Alif</span>
-          <span>→</span>
-        </button>
-        <button class="bank-btn" data-bank="eskhata" type="button">
-          <span>🟧 Эсхата</span>
-          <span>→</span>
-        </button>
-        <button class="bank-btn" data-bank="kortimilli" type="button">
-          <span>💳 Корти Милли</span>
-          <span>→</span>
-        </button>
-      </div>
-
-      <div id="requisitesBox" class="requisites"></div>
-    </section>
-
-    <!-- 4. Receipt Upload & Pre-Check -->
-    <section class="card">
-      <div class="card-title">
-        <span>3. Чек об оплате</span>
-        <span>Автопроверка</span>
-      </div>
-      <label class="upload-box">
-        <input id="receiptInput" type="file" accept="image/*,.pdf" />
-        <div style="font-size: 14px; font-weight: 800; margin-bottom: 4px;">
-          📎 Загрузить скриншот или PDF-чек
-        </div>
-        <div style="font-size: 12px; color: var(--muted);">
-          Нажмите, чтобы выбрать файл из галереи после оплаты
-        </div>
-      </label>
-
-      <div id="previewWrap" class="preview-wrap">
-        <img id="receiptPreview" alt="Предпросмотр чека" />
-        <div id="receiptCheckStatus" class="check-status warn"></div>
-      </div>
-    </section>
-  </div>
-
-  <!-- Bottom Action Bar -->
-  <div class="bottom-bar">
-    <div class="bottom-inner">
-      <div>
-        <div class="summary-label" id="selectedLabel">Выберите товар</div>
-        <div class="summary-val" id="selectedPrice">0.00 TJS</div>
-      </div>
-      <button id="submitOrderBtn" class="btn-submit" type="button">
-        Отправить заказ
-      </button>
-    </div>
-  </div>
-
-  <script>
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      if (tg.setHeaderColor) tg.setHeaderColor('#0b0e17');
-      if (tg.setBackgroundColor) tg.setBackgroundColor('#0b0e17');
+    .hero-title {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 24px;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 0.02em;
+      margin: 0;
+      background: linear-gradient(90deg, #ffffff 10%, #00f0ff 55%, #ff2a85 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 24px rgba(0, 240, 255, 0.25);
     }
 
-    // Каталог товаров по вкладкам (цены указаны в TJS — подставьте актуальные под ваш курс и маржу)
-    const CATALOG = {
-      diamonds: [
-        { id: 'd_110', name: '110 Алмазов', desc: 'Базовый пак • Моментально', price: 14.00, tag: 'Хит' },
-        { id: 'd_231', name: '231 Алмаз', desc: '210 + 21 бонус', price: 28.00, tag: '' },
-        { id: 'd_583', name: '583 Алмаза', desc: '530 + 53 бонус', price: 69.00, tag: 'Популярно' },
-        { id: 'd_1188', name: '1188 Алмазов', desc: '1080 + 108 бонус', price: 136.00, tag: '' },
-        { id: 'd_2420', name: '2420 Алмазов', desc: '2200 + 220 бонус', price: 270.00, tag: 'Выгодно' },
-        { id: 'd_6160', name: '6160 Алмазов', desc: '5600 + 560 бонус', price: 675.00, tag: 'VIP' },
-      ],
-      vouchers: [
-        { id: 'v_week', name: 'Недельный ваучер', desc: 'Ежедневные алмазы 7 дней', price: 24.00, tag: 'Топ' },
-        { id: 'v_week_pro', name: 'Недельный PRO', desc: 'Усиленный пак на 7 дней', price: 42.00, tag: '' },
-        { id: 'v_month', name: 'Месячный ваучер', desc: 'Максимальный бонус 30 дней', price: 118.00, tag: 'Выгодно' },
-        { id: 'v_bp', name: 'Booyah Pass', desc: 'Пропуск сезона в игре', price: 52.00, tag: 'Сезон' },
-      ],
-      level: [
-        { id: 'l_6', name: 'Прокачка до 6 ур.', desc: 'Награда за достижение уровня', price: 9.00, tag: 'Старт' },
-        { id: 'l_10', name: 'Прокачка до 10 ур.', desc: 'Пакет алмазов за уровень', price: 16.00, tag: '' },
-        { id: 'l_20', name: 'Прокачка до 20 ур.', desc: 'Крупный набор за уровень', price: 32.00, tag: 'Популярно' },
-        { id: 'l_30_full', name: 'Полная прокачка ур.', desc: 'Все ступени уровня прокачки', price: 78.00, tag: 'Максимум' },
-      ],
-    };
-
-    // Реквизиты и ссылки перехода для банков Таджикистана
-    const BANKS = {
-      dc: {
-        title: 'Душанбе Сити (DC Next)',
-        account: '+992 90 000 00 01',
-        holder: 'Получатель: Dushanbe TopUp',
-        deepLink: 'https://dc.tj/', // Замените на вашу ссылку/инвойс при наличии
-        note: 'Укажите в комментариях (если доступно) ваш UID. После перевода прикрепите чек ниже.'
-      },
-      alif: {
-        title: 'Alif Mobi',
-        account: '+992 91 000 00 02',
-        holder: 'Получатель: Alif TopUp TJS',
-        deepLink: 'https://alif.tj/',
-        note: 'Переводите точную сумму в TJS без комиссии получателя, затем загрузите скриншот чека.'
-      },
-      eskhata: {
-        title: 'Эсхата Онлайн',
-        account: '+992 92 000 00 03',
-        holder: 'Получатель: Eskhata TopUp',
-        deepLink: 'https://eskhata.com/',
-        note: 'Сохраните чек с номером операции и временем перевода — он пройдёт проверку.'
-      },
-      kortimilli: {
-        title: 'Корти Милли',
-        account: '5058 2700 0000 0000',
-        holder: 'Карта Корти Милли (TJS)',
-        deepLink: '',
-        note: 'Скопируйте номер карты в один клик, оплатите в банковском приложении и загрузите чек.'
-      }
-    };
-
-    let state = {
-      tab: 'diamonds',
-      selectedItem: CATALOG.diamonds[0],
-      bank: 'dc',
-      uid: '',
-      nickname: '',
-      uidVerified: false,
-      receiptFile: null,
-      receiptCheck: { ok: false, message: '' }
-    };
-
-    const toastEl = document.getElementById('toast');
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add('show');
-      setTimeout(() => toastEl.classList.remove('show'), 2000);
-      if (tg && tg.HapticFeedback) {
-        tg.HapticFeedback.notificationOccurred('success');
-      }
+    .hero-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.4;
     }
 
-    function renderCatalog() {
-      const grid = document.getElementById('catalogGrid');
-      const list = CATALOG[state.tab] || [];
-      grid.innerHTML = list.map((item) => {
-        const isSelected = state.selectedItem && state.selectedItem.id === item.id;
-        return `
-          <button type="button" class="item ${isSelected ? 'selected' : ''}" data-id="${item.id}">
-            ${item.tag ? `<span class="tag">${item.tag}</span>` : `<span class="tag" style="opacity:0.35">Пакет</span>`}
-            <div class="item-name">${item.name}</div>
-            <div class="item-desc">${item.desc}</div>
-            <div class="item-price">${item.price.toFixed(2)} TJS</div>
-          </button>
-        `;
-      }).join('');
-
-      grid.querySelectorAll('.item').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const found = list.find((x) => x.id === btn.dataset.id);
-          if (found) {
-            state.selectedItem = found;
-            renderCatalog();
-            renderRequisites();
-            renderBottomBar();
-            if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
-          }
-        });
-      });
-    }
-
-    function renderRequisites() {
-      const b = BANKS[state.bank];
-      const amount = state.selectedItem ? state.selectedItem.price.toFixed(2) : '0.00';
-      const box = document.getElementById('requisitesBox');
-      box.innerHTML = `
-        <div style="font-weight:800; margin-bottom:4px;">${b.title}</div>
-        <div style="color:var(--muted); font-size:12px;">${b.holder}</div>
-        <div class="copy-row">
-          <span id="accValue">${b.account}</span>
-          <button type="button" class="btn-mini" id="copyAccBtn">Копировать</button>
-        </div>
-        <div style="margin-top:8px; font-size:12px;">
-          К оплате: <strong style="color:var(--cyan);">${amount} TJS</strong>
-        </div>
-        <div style="margin-top:6px; font-size:12px; color:var(--muted);">${b.note}</div>
-        ${b.deepLink ? `
-          <a href="${b.deepLink}" target="_blank" rel="noopener"
-             style="display:inline-block; margin-top:10px; color:var(--cyan); font-weight:700; font-size:12px; text-decoration:none;">
-            Открыть сервис ${b.title} ↗
-          </a>
-        ` : ''}
-      `;
-
-      do
+    .hero-mascot {
+      width:
+        
