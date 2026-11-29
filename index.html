@@ -1,23 +1,24 @@
 <!DOCTYPE html>
-<html lang="tg">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Spaykshoptj — Free Fire Top-Up (v2026-ff)</title>
+  <title>FF Top-Up TJS — Mini App</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg-dark: #090c14;
-      --bg-card: #121829;
-      --bg-card-hover: #19223a;
-      --accent: #ff5500;
-      --accent-2: #ff9900;
-      --cyan: #22e5ff;
-      --success: #16c784;
-      --danger: #ff4d6d;
-      --text: #f4f7ff;
-      --muted: #93a1be;
+      --bg: #0b0e17;
+      --surface: #131826;
+      --surface-2: #1b2236;
       --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f6ff;
+      --muted: #8e99b5;
+      --accent: #ff6a00;
+      --accent-2: #ffb300;
+      --cyan: #00e5ff;
+      --success: #16c784;
+      --danger: #ff4d4f;
+      --radius: 16px;
     }
 
     * {
@@ -27,412 +28,684 @@
 
     body {
       margin: 0;
-      padding: 14px 14px 36px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background:
-        radial-gradient(circle at top right, rgba(255, 85, 0, 0.2), transparent 45%),
-        radial-gradient(circle at top left, rgba(34, 229, 255, 0.13), transparent 40%),
-        var(--bg-dark);
+        radial-gradient(circle at 15% 0%, rgba(255, 106, 0, 0.18), transparent 45%),
+        radial-gradient(circle at 85% 10%, rgba(0, 229, 255, 0.12), transparent 40%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
+      padding-bottom: 104px;
     }
 
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+
+    /* Header */
     .header {
-      background: linear-gradient(135deg, rgba(255, 85, 0, 0.22), rgba(18, 24, 41, 0.96));
-      border: 1px solid rgba(255, 140, 0, 0.35);
-      border-radius: 18px;
-      padding: 15px 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--accent-2);
-      background: rgba(255, 153, 0, 0.15);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .title {
-      margin: 0 0 5px;
-      font-size: 20px;
-      font-weight: 800;
-    }
-
-    .subtitle {
-      margin: 0;
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .promo-card {
-      background: linear-gradient(145deg, #161d33, #0e1322);
-      border: 1px solid rgba(34, 229, 255, 0.28);
-      border-radius: 18px;
-      padding: 12px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-    }
-
-    .promo-top {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .promo-tag {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--cyan);
-    }
-
-    .promo-sub {
-      font-size: 11.5px;
-      color: var(--accent-2);
-      font-weight: 700;
-    }
-
-    .video-box {
-      position: relative;
-      width: 100%;
-      border-radius: 13px;
-      overflow: hidden;
-      background: #070a12;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .video-box video {
-      width: 100%;
-      max-height: 190px;
-      display: block;
-      object-fit: cover;
-    }
-
-    .video-caption {
-      padding: 8px 10px;
-      font-size: 12px;
-      color: var(--muted);
-      background: rgba(9, 12, 20, 0.85);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .tab-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 11px 8px;
-      border-radius: 13px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.18s ease;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 6px 18px rgba(255, 85, 0, 0.35);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-bottom: 15px;
-    }
-
-    .item-card {
-      background: var(--bg-card);
+      padding: 12px 14px;
+      background: rgba(19, 24, 38, 0.85);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 12px;
-      cursor: pointer;
-      transition: 0.16s ease;
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+    }
+
+    .brand {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 92px;
+      align-items: center;
+      gap: 10px;
     }
 
-    .item-card:hover {
-      background: var(--bg-card-hover);
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+      color: #0b0e17;
+      box-shadow: 0 6px 20px rgba(255, 106, 0, 0.35);
     }
 
-    .item-card.selected {
-      border-color: var(--accent-2);
-      background: linear-gradient(160deg, rgba(255, 85, 0, 0.2), rgba(18, 24, 41, 0.96));
-      box-shadow: 0 0 0 1px rgba(255, 153, 0, 0.55), 0 8px 20px rgba(255, 85, 0, 0.2);
-    }
-
-    .item-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .item-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--text);
-    }
-
-    .item-price {
+    .brand-title {
       font-size: 15px;
-      font-weight: 800;
-      color: var(--cyan);
-    }
-
-    .panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 15px;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 12px;
       font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
+      line-height: 1.2;
     }
 
-    .id-row {
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .region-pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* UID Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .uid-row {
       display: flex;
       gap: 8px;
-      margin-bottom: 8px;
     }
 
     .input {
-      width: 100%;
-      background: #0b0f1b;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 12px 13px;
-      font-size: 14px;
+      flex: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       color: var(--text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 600;
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .input:focus {
       border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15);
     }
 
-    .check-btn {
-      flex-shrink: 0;
-      border: 1px solid rgba(34, 229, 255, 0.45);
+    .btn-check {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: #fff;
+      border: none;
       border-radius: 12px;
-      padding: 0 13px;
-      background: rgba(34, 229, 255, 0.12);
-      color: var(--cyan);
-      font-size: 12.5px;
-      font-weight: 800;
+      padding: 0 16px;
+      font-weight: 700;
+      font-size: 14px;
       cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s, opacity 0.2s;
+    }
+
+    .btn-check:active {
+      transform: scale(0.97);
+    }
+
+    .btn-check:disabled {
+      opacity: 0.6;
     }
 
     .nick-box {
-      background: #0b0f1b;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
+      margin-top: 10px;
       padding: 10px 12px;
-      font-size: 12.5px;
+      border-radius: 12px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .nick-box.ok {
+      display: flex;
+      background: rgba(22, 199, 132, 0.12);
+      border: 1px solid rgba(22, 199, 132, 0.35);
+      color: #8ef5c8;
+    }
+
+    .nick-box.err {
+      display: flex;
+      background: rgba(255, 77, 79, 0.12);
+      border: 1px solid rgba(255, 77, 79, 0.35);
+      color: #ffa3a4;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .tab {
+      border: none;
+      background: transparent;
       color: var(--muted);
-      margin-bottom: 13px;
+      padding: 10px 8px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
     }
 
-    .nick-box strong {
-      color: var(--success);
+    .tab.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b0e17;
+      box-shadow: 0 4px 14px rgba(255, 106, 0, 0.3);
     }
 
-    .pay-grid {
+    /* Grid of Items */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .item {
+      position: relative;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.14s, border-color 0.2s, background 0.2s;
+      color: var(--text);
+    }
+
+    .item:active {
+      transform: scale(0.98);
+    }
+
+    .item.selected {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(255, 106, 0, 0.16), rgba(19, 24, 38, 0.95));
+      box-shadow: 0 8px 24px rgba(255, 106, 0, 0.18);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(255, 179, 0, 0.16);
+      color: var(--accent-2);
+      margin-bottom: 8px;
+    }
+
+    .item-name {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .item-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      min-height: 30px;
+    }
+
+    .item-price {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--cyan);
+    }
+
+    /* Banks */
+    .banks {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-bottom: 12px;
     }
 
-    .pay-card {
+    .bank-btn {
       display: flex;
       align-items: center;
-      gap: 9px;
-      background: #0b0f1b;
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      border-radius: 13px;
-      padding: 10px 11px;
-      cursor: pointer;
-      transition: 0.16s ease;
-    }
-
-    .pay-card.selected {
-      border-color: var(--cyan);
-      background: rgba(34, 229, 255, 0.1);
-      box-shadow: 0 0 0 1px rgba(34, 229, 255, 0.35);
-    }
-
-    .pay-name {
-      font-size: 12.5px;
-      font-weight: 700;
-      line-height: 1.2;
-      color: var(--text);
-    }
-
-    .pay-box {
-      background: rgba(34, 229, 255, 0.07);
-      border: 1px dashed rgba(34, 229, 255, 0.35);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12px;
-      color: #d8f8ff;
-      line-height: 1.45;
-      margin-bottom: 14px;
-    }
-
-    .receipt-box {
-      background: #0b0f1b;
-      border: 1px dashed rgba(255, 153, 0, 0.45);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-
-    .receipt-upload-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 11px;
-      background: rgba(255, 153, 0, 0.14);
-      border: 1px solid rgba(255, 153, 0, 0.4);
-      color: var(--accent-2);
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .receipt-preview {
-      margin-top: 10px;
-      display: none;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .receipt-preview.visible {
-      display: flex;
-    }
-
-    .receipt-preview img {
-      width: 58px;
-      height: 58px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      flex-shrink: 0;
-    }
-
-    .receipt-meta {
-      font-size: 12px;
-      color: var(--success);
-      font-weight: 700;
-      line-height: 1.35;
-      word-break: break-word;
-    }
-
-    .summary {
-      display: flex;
       justify-content: space-between;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .bank-btn.active {
+      border-color: var(--success);
+      background: rgba(22, 199, 132, 0.14);
+    }
+
+    .requisites {
+      background: var(--surface-2);
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .copy-row {
+      display: flex;
       align-items: center;
-      padding: 10px 2px 14px;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: var(--bg);
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 13px;
+    }
+
+    .btn-mini {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Receipt Upload */
+    .upload-box {
+      display: block;
+      border: 1.5px dashed rgba(0, 229, 255, 0.45);
+      background: rgba(0, 229, 255, 0.05);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .upload-box:hover {
+      background: rgba(0, 229, 255, 0.1);
+    }
+
+    .upload-box input[type="file"] {
+      display: none;
+    }
+
+    .preview-wrap {
+      margin-top: 12px;
+      display: none;
+    }
+
+    .preview-wrap img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #07090f;
+      border: 1px solid var(--border);
+    }
+
+    .check-status {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .check-status.warn {
+      background: rgba(255, 179, 0, 0.14);
+      border: 1px solid rgba(255, 179, 0, 0.35);
+      color: #ffd666;
+    }
+
+    .check-status.ok {
+      background: rgba(22, 199, 132, 0.14);
+      border: 1px solid rgba(22, 199, 132, 0.35);
+      color: #8ef5c8;
+    }
+
+    /* Sticky Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(11, 14, 23, 0.92);
+      backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
+      padding: 12px 14px;
+      z-index: 20;
+    }
+
+    .bottom-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .summary-label {
-      font-size: 13px;
+      font-size: 11px;
       color: var(--muted);
     }
 
-    .summary-total {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--accent-2);
+    .summary-val {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--text);
     }
 
-    .submit-btn {
-      width: 100%;
+    .btn-submit {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b0e17;
       border: none;
-      border-radius: 14px;
-      padding: 15px;
-      font-size: 15px;
-      font-weight: 800;
-      color: #fff;
-      background: linear-gradient(135deg, #16c784, #0ea56e);
-      box-shadow: 0 8px 24px rgba(22, 199, 132, 0.3);
+      border-radius: 13px;
+      padding: 13px 20px;
+      font-size: 14px;
+      font-weight: 900;
       cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 106, 0, 0.35);
     }
 
-    .submit-btn:active {
-      transform: scale(0.99);
-    }
-
-    .status-msg {
-      margin-top: 10px;
-      font-size: 12.5px;
-      text-align: center;
-      color: var(--danger);
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--cyan);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
       font-weight: 700;
-      min-height: 18px;
+      z-index: 50;
+      transition: transform 0.25s ease;
+      white-space: nowrap;
     }
 
-    .status-msg.ok {
-      color: var(--success);
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute;visibility:hidden">
-    <defs>
-      <g id="icon-diamond">
-        <polygon points="12,2 22,9 12,22 2,9" fill="#22e5ff" />
-        <polygon points="12,2 17,9 12,22 7,9" fill="#8cf4ff" opacity="0.7" />
-        <polygon points="2,9 12,9 12,22" fill="#0ea5e9" opacity="0.55" />
-        <line x1="2" y1="9" x2="22" y2="9" stroke="#ffffff" stroke-width="1.2" opacity="0.75" />
-      </g>
+  <div id="toast" class="toast">Скопировано</div>
 
-      <g id="icon-voucher">
-        <rect x="2" y="5" width="20" height="14" rx="3" fill="#ff9900" />
-        <rect x="5" y="8" width="14" height="8" rx="1.5" fill="none" stroke="#fff3d6" stroke-width="1.4" stroke-dasharray="2 1.5" />
-        <circle cx="12" cy="12" r="2.2" fill="#fff3d6" />
-      </g>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-badge">FF</div>
+        <div>
+          <div class="brand-title">Free Fire Top-Up</div>
+          <div class="brand-sub">Пополнение в сомони (TJS)</div>
+        </div>
+      </div>
+      <div class="region-pill">🇹🇯 TJS • СНГ</div>
+    </header>
 
-      <g id="icon-levelup">
-        <rect x="3" y="4" width="18" height="16" rx="3" fill="#a855f7" />
-        <path d="M12 7.5L16.5 12H13
+    <!-- 1. UID & Nickname -->
+    <section class="card">
+      <div class="card-title">
+        <span>1. ID игрока (UID)</span>
+        <span id="uidStatusText">Не проверен</span>
+      </div>
+      <div class="uid-row">
+        <input
+          id="uidInput"
+          class="input"
+          type="text"
+          inputmode="numeric"
+          maxlength="14"
+          placeholder="Введите ваш UID (например, 1849203841)"
+        />
+        <button id="checkUidBtn" class="btn-check" type="button">Найти</button>
+      </div>
+      <div id="nickBox" class="nick-box"></div>
+    </section>
+
+    <!-- 2. Tabs: Diamonds / Vouchers / Level Up -->
+    <nav class="tabs" aria-label="Категории товаров">
+      <button class="tab active" data-tab="diamonds" type="button">💎 Алмазы</button>
+      <button class="tab" data-tab="vouchers" type="button">🎟 Ваучеры</button>
+      <button class="tab" data-tab="level" type="button">⚡ Уровень</button>
+    </nav>
+
+    <section id="catalogGrid" class="grid"></section>
+
+    <!-- 3. Payment Methods (Tajikistan) -->
+    <section class="card">
+      <div class="card-title">
+        <span>2. Способ оплаты</span>
+        <span>Напрямую в TJS</span>
+      </div>
+      <div class="banks" id="banksList">
+        <button class="bank-btn active" data-bank="dc" type="button">
+          <span>🟦 DC Next</span>
+          <span>→</span>
+        </button>
+        <button class="bank-btn" data-bank="alif" type="button">
+          <span>🟩 Alif</span>
+          <span>→</span>
+        </button>
+        <button class="bank-btn" data-bank="eskhata" type="button">
+          <span>🟧 Эсхата</span>
+          <span>→</span>
+        </button>
+        <button class="bank-btn" data-bank="kortimilli" type="button">
+          <span>💳 Корти Милли</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <div id="requisitesBox" class="requisites"></div>
+    </section>
+
+    <!-- 4. Receipt Upload & Pre-Check -->
+    <section class="card">
+      <div class="card-title">
+        <span>3. Чек об оплате</span>
+        <span>Автопроверка</span>
+      </div>
+      <label class="upload-box">
+        <input id="receiptInput" type="file" accept="image/*,.pdf" />
+        <div style="font-size: 14px; font-weight: 800; margin-bottom: 4px;">
+          📎 Загрузить скриншот или PDF-чек
+        </div>
+        <div style="font-size: 12px; color: var(--muted);">
+          Нажмите, чтобы выбрать файл из галереи после оплаты
+        </div>
+      </label>
+
+      <div id="previewWrap" class="preview-wrap">
+        <img id="receiptPreview" alt="Предпросмотр чека" />
+        <div id="receiptCheckStatus" class="check-status warn"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Action Bar -->
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <div>
+        <div class="summary-label" id="selectedLabel">Выберите товар</div>
+        <div class="summary-val" id="selectedPrice">0.00 TJS</div>
+      </div>
+      <button id="submitOrderBtn" class="btn-submit" type="button">
+        Отправить заказ
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      if (tg.setHeaderColor) tg.setHeaderColor('#0b0e17');
+      if (tg.setBackgroundColor) tg.setBackgroundColor('#0b0e17');
+    }
+
+    // Каталог товаров по вкладкам (цены указаны в TJS — подставьте актуальные под ваш курс и маржу)
+    const CATALOG = {
+      diamonds: [
+        { id: 'd_110', name: '110 Алмазов', desc: 'Базовый пак • Моментально', price: 14.00, tag: 'Хит' },
+        { id: 'd_231', name: '231 Алмаз', desc: '210 + 21 бонус', price: 28.00, tag: '' },
+        { id: 'd_583', name: '583 Алмаза', desc: '530 + 53 бонус', price: 69.00, tag: 'Популярно' },
+        { id: 'd_1188', name: '1188 Алмазов', desc: '1080 + 108 бонус', price: 136.00, tag: '' },
+        { id: 'd_2420', name: '2420 Алмазов', desc: '2200 + 220 бонус', price: 270.00, tag: 'Выгодно' },
+        { id: 'd_6160', name: '6160 Алмазов', desc: '5600 + 560 бонус', price: 675.00, tag: 'VIP' },
+      ],
+      vouchers: [
+        { id: 'v_week', name: 'Недельный ваучер', desc: 'Ежедневные алмазы 7 дней', price: 24.00, tag: 'Топ' },
+        { id: 'v_week_pro', name: 'Недельный PRO', desc: 'Усиленный пак на 7 дней', price: 42.00, tag: '' },
+        { id: 'v_month', name: 'Месячный ваучер', desc: 'Максимальный бонус 30 дней', price: 118.00, tag: 'Выгодно' },
+        { id: 'v_bp', name: 'Booyah Pass', desc: 'Пропуск сезона в игре', price: 52.00, tag: 'Сезон' },
+      ],
+      level: [
+        { id: 'l_6', name: 'Прокачка до 6 ур.', desc: 'Награда за достижение уровня', price: 9.00, tag: 'Старт' },
+        { id: 'l_10', name: 'Прокачка до 10 ур.', desc: 'Пакет алмазов за уровень', price: 16.00, tag: '' },
+        { id: 'l_20', name: 'Прокачка до 20 ур.', desc: 'Крупный набор за уровень', price: 32.00, tag: 'Популярно' },
+        { id: 'l_30_full', name: 'Полная прокачка ур.', desc: 'Все ступени уровня прокачки', price: 78.00, tag: 'Максимум' },
+      ],
+    };
+
+    // Реквизиты и ссылки перехода для банков Таджикистана
+    const BANKS = {
+      dc: {
+        title: 'Душанбе Сити (DC Next)',
+        account: '+992 90 000 00 01',
+        holder: 'Получатель: Dushanbe TopUp',
+        deepLink: 'https://dc.tj/', // Замените на вашу ссылку/инвойс при наличии
+        note: 'Укажите в комментариях (если доступно) ваш UID. После перевода прикрепите чек ниже.'
+      },
+      alif: {
+        title: 'Alif Mobi',
+        account: '+992 91 000 00 02',
+        holder: 'Получатель: Alif TopUp TJS',
+        deepLink: 'https://alif.tj/',
+        note: 'Переводите точную сумму в TJS без комиссии получателя, затем загрузите скриншот чека.'
+      },
+      eskhata: {
+        title: 'Эсхата Онлайн',
+        account: '+992 92 000 00 03',
+        holder: 'Получатель: Eskhata TopUp',
+        deepLink: 'https://eskhata.com/',
+        note: 'Сохраните чек с номером операции и временем перевода — он пройдёт проверку.'
+      },
+      kortimilli: {
+        title: 'Корти Милли',
+        account: '5058 2700 0000 0000',
+        holder: 'Карта Корти Милли (TJS)',
+        deepLink: '',
+        note: 'Скопируйте номер карты в один клик, оплатите в банковском приложении и загрузите чек.'
+      }
+    };
+
+    let state = {
+      tab: 'diamonds',
+      selectedItem: CATALOG.diamonds[0],
+      bank: 'dc',
+      uid: '',
+      nickname: '',
+      uidVerified: false,
+      receiptFile: null,
+      receiptCheck: { ok: false, message: '' }
+    };
+
+    const toastEl = document.getElementById('toast');
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 2000);
+      if (tg && tg.HapticFeedback) {
+        tg.HapticFeedback.notificationOccurred('success');
+      }
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const list = CATALOG[state.tab] || [];
+      grid.innerHTML = list.map((item) => {
+        const isSelected = state.selectedItem && state.selectedItem.id === item.id;
+        return `
+          <button type="button" class="item ${isSelected ? 'selected' : ''}" data-id="${item.id}">
+            ${item.tag ? `<span class="tag">${item.tag}</span>` : `<span class="tag" style="opacity:0.35">Пакет</span>`}
+            <div class="item-name">${item.name}</div>
+            <div class="item-desc">${item.desc}</div>
+            <div class="item-price">${item.price.toFixed(2)} TJS</div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const found = list.find((x) => x.id === btn.dataset.id);
+          if (found) {
+            state.selectedItem = found;
+            renderCatalog();
+            renderRequisites();
+            renderBottomBar();
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+          }
+        });
+      });
+    }
+
+    function renderRequisites() {
+      const b = BANKS[state.bank];
+      const amount = state.selectedItem ? state.selectedItem.price.toFixed(2) : '0.00';
+      const box = document.getElementById('requisitesBox');
+      box.innerHTML = `
+        <div style="font-weight:800; margin-bottom:4px;">${b.title}</div>
+        <div style="color:var(--muted); font-size:12px;">${b.holder}</div>
+        <div class="copy-row">
+          <span id="accValue">${b.account}</span>
+          <button type="button" class="btn-mini" id="copyAccBtn">Копировать</button>
+        </div>
+        <div style="margin-top:8px; font-size:12px;">
+          К оплате: <strong style="color:var(--cyan);">${amount} TJS</strong>
+        </div>
+        <div style="margin-top:6px; font-size:12px; color:var(--muted);">${b.note}</div>
+        ${b.deepLink ? `
+          <a href="${b.deepLink}" target="_blank" rel="noopener"
+             style="display:inline-block; margin-top:10px; color:var(--cyan); font-weight:700; font-size:12px; text-decoration:none;">
+            Открыть сервис ${b.title} ↗
+          </a>
+        ` : ''}
+      `;
+
+      do
