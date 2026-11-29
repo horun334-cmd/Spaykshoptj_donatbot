@@ -696,5 +696,58 @@
             </linearGradient>
           </defs>
           <polygon points="32,3 57,17 57,47 32,61 7,47 7,17" fill="url(#lg1)" fill-opacity="0.25" stroke="url(#lg1)" stroke-width="2.5"/>
-          <polygon points="32,14 
-            
+          <polygon points="32,14 46,32 32,50 18,32" fill="url(#lg1)"/>
+          <circle cx="32" cy="32" r="5" fill="#FFFFFF"/>
+        </svg>
+        <div>
+          <div class="brand-name">spikeshop.tj</div>
+          <div class="brand-tag">Кошелёк • Free Fire TJS</div>
+        </div>
+      </div>
+
+      <button type="button" class="wallet-pill" id="openWalletBtn" title="Пополнить кошелёк">
+        <div>
+          <div class="wallet-label">Кошелёк</div>
+          <div class="wallet-sum" id="headerBalance">0.00 TJS</div>
+        </div>
+        <div class="plus-chip">+</div>
+      </button>
+    </header>
+
+    <!-- Step 1: Player UID -->
+    <section class="panel">
+      <div class="panel-title">
+        <span>ID игрока Free Fire</span>
+        <span class="badge-cyan" id="uidStatusTag">Не проверен</span>
+      </div>
+      <div class="uid-row">
+        <input id="uidInput" class="input-dark" type="text" inputmode="numeric" maxlength="14" placeholder="Введите UID игрока (напр. 184920384)" />
+        <button id="checkNickBtn" class="btn-cyan" type="button">Найти</button>
+      </div>
+      <div id="nickBanner" class="nick-banner"></div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="mode-tabs">
+      <button class="mode-tab active" data-mode="diamonds" type="button">💎 Алмазы</button>
+      <button class="mode-tab" data-mode="vouchers" type="button">🎟 Ваучер</button>
+      <button class="mode-tab" data-mode="level" type="button">⚡ Прокачка</button>
+      <button class="mode-tab wallet-tab" data-mode="wallet" type="button">👛 Кошелёк</button>
+    </nav>
+
+    <!-- Shop View -->
+    <div id="shopView">
+      <section id="catalogGrid" class="catalog-grid"></section>
+    </div>
+
+    <!-- Wallet Top-Up & History View -->
+    <div id="walletView" style="display:none;">
+      <section class="panel">
+        <div class="panel-title">
+          <span>Пополнение счёта (Alif / DC)</span>
+          <span class="badge-cyan" id="walletBigBalance">Баланс: 0.00 TJS</span>
+        </div>
+
+        <div class="topup-methods">
+          <button type="button" class="method-btn active alif" data-method="alif">
+            <span>🟩 Alif Mob
