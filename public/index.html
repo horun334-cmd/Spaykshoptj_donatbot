@@ -156,12 +156,30 @@ $('helpBtn').addEventListener('click',()=>toast(t('help')));
 $('refreshBtn').addEventListener('click',loadProducts);
 $('searchInput').addEventListener('input',renderProducts);
 $('categories').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;category=b.dataset.cat;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x===b));renderProducts()});
+
 function classify(p){
- const s=((p.title||p.name||p.slug||'')+' '+(p.category||'')).toLowerCase();
- if(/voucher|ваучер|ваучер|weekly|monthly|недель|месяч/.test(s))return 'vouchers';
- if(/level|уров|прокач|pass|пакет уровня/.test(s))return 'passes';
+ const id=String(p.variant_id||p.id||p.code||'');
+
+ const vouchers=[
+  '05a3174d-0640-4009-a2a3-d9343f4cb525',
+  '312d3874-e135-42ff-bff2-36910d634d58',
+  '9f85a6bf-d867-4924-b5a1-96eb8c1b87c1'
+ ];
+
+ const passes=[
+  'e8d3f916-56b6-400f-bab9-fcbae7e0edc7',
+  'daabc80f-9219-4f32-afce-88803a843c6c',
+  'a7d7c923-1b86-4400-8198-3a42440b5001',
+  'de416a30-e008-44d4-8ac6-2d614a54ddb8',
+  '0811114c-6af2-45b7-b9f6-3ea0ff7f653d',
+  'fd9f0bd0-b5ee-4ed0-b995-c29263485e3f'
+ ];
+
+ if(vouchers.includes(id)) return 'vouchers';
+ if(passes.includes(id)) return 'passes';
  return 'diamonds';
 }
+  
 function getId(p){return p.variant_id||p.id||p.code}
 function getTitle(p){return p.title||p.name||p.label||'Free Fire'}
 const RETAIL_PRICES_TJS = {
