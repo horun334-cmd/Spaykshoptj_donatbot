@@ -96,5 +96,80 @@ app.get("/api/topup/products", async (req, res) => {
   }
 });
 
-const port=process.env.PORT||3000;
-app.listen(port,()=>console.log(`Spaykshop running on http://localhost:${port}`));
+// Загрузка изображений товаров
+const productImagesDir = path.join(__dirname, "uploads", "products");
+fs.mkdirSync(productImagesDir, { recursive: true });
+
+const imageUpload = multer({
+  storage: multer.diskStorage({
+    destination: (req, file, cb) => cb(null, productImagesDir),
+    filename: (req, file, cb) => {
+      const id = String(req.params.id || "");
+      cb(null, id + path.extname(file.originalname).toLowerCase());
+    }
+  }),
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.mimetype)) {
+      return cb(new Error("Разрешены только JPG, PNG и WEBP"));
+    }
+    cb(null, true);
+  }
+});
+
+// Проверка пароля администратора
+function checkImageAdmin(req, res, next) {
+  const savedKey = process.env.IMAGE_ADMIN_KEY;
+  const sentKey = req.get("X-Image-Admin-Key") || "";
+
+  if (!savedKey || sentKey.length !== savedKey.length ||
+      !crypto.timingSafeEqual(Buffer.from(sentKey), Buffer.from(savedKey))) {
+    return res.status(403).json({ error: "Нет доступа" });
+  }
+  next();
+}
+
+// Список изображений товаров
+app.get("/api/product-images", (req, res) => {
+  const files = fs.readdirSync(productImagesDir);
+  const result = {};
+  for (const file of files) {
+    if (/\.(jpg|jpeg|png|webp)$/i.test(file)) {
+      result[path.parse(file).name] = "/uploads/products/" + file;
+    }
+  }
+  res.json(result);
+});
+
+// Загрузка или замена изображения
+app.post(
+  "/api/product-images/:id",
+  checkImageAdmin,
+  imageUpload.single("image"),
+  (req, res) => {
+    if (!/^[a-f0-9-]{10,80}$/i.test(req.params.id)) {
+      return res.status(400).json({ error: "Неверный ID товара" });
+    }
+    if (!req.file) {
+      return res.status(400).json({ error: "Выберите изображение" });
+    }
+    res.json({ ok: true, message: "Изображение загружено" });
+  }
+);
+
+// Удаление изображения
+app.delete("/api/product-images/:id", checkImageAdmin, (req, res) => {
+  if (!/^[a-f0-9-]{10,80}$/i.test(req.params.id)) {
+    return res.status(400).json({ error: "Неверный ID товара" });
+  }
+  const files = fs.readdirSync(productImagesDir);
+  for (const file of files) {
+    if (path.parse(file).name === req.params.id) {
+      fs.unlinkSync(path.join(productImagesDir, file));
+    }
+  }
+  res.json({ ok: true });
+});
+
+// Отдача загруженных изображений
+app.use("/uploads/products", express.static(productImagesDir));
