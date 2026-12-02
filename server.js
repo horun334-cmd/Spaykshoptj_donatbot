@@ -55,5 +55,46 @@ app.post("/api/orders",upload.single("receipt"),async(req,res)=>{
   }catch(e){console.error(e);res.status(500).json({error:"Не удалось создать заказ."})}
 });
 app.get("/health",(req,res)=>res.json({ok:true}));
+
+app.get("/api/topup/products", async (req, res) => {
+  const key = process.env.TOPUP_API_KEY;
+
+  if (!key) {
+    return res.status(503).json({
+      error: "TOPUP_API_KEY не настроен"
+    });
+  }
+
+  try {
+    const response = await fetch(
+      "https://topup.tj/api/partner-api/v1/products",
+      {
+        method: "GET",
+        headers: {
+          "X-Api-Key": key,
+          "Accept": "application/json"
+        }
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      return res.status(response.status).json({
+        error: "Ошибка Topup.tj",
+        detail: data
+      });
+    }
+
+    res.json(data);
+  } catch (error) {
+    console.error("Topup API error:", error.message);
+
+    res.status(502).json({
+      error: "Не удалось связаться с Topup.tj"
+    });
+  }
+});
+
 const port=process.env.PORT||3000;
 app.listen(port,()=>console.log(`Spaykshop running on http://localhost:${port}`));
