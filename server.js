@@ -178,3 +178,8 @@ app.delete("/api/product-images/:id", checkImageAdmin, (req, res) => {
 
 // Отдача загруженных изображений
 app.use("/uploads/products", express.static(productImagesDir));
+const port = process.env.PORT || 3000;
+
+app.listen(port, () => {
+  console.log(`Spaykshop running on http://localhost:${port}`);
+});
