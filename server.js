@@ -144,7 +144,12 @@ app.get("/api/product-images", (req, res) => {
 // Загрузка или замена изображения
 app.post(
   "/api/product-images/:id",
-  checkImageAdmin,
+  checkImageAdmin,(req, res, next) => {
+  if (!/^[a-f0-9-]{10,80}$/i.test(req.params.id)) {
+    return res.status(400).json({ error: "Неверный ID товара" });
+  }
+  next();
+},
   imageUpload.single("image"),
   (req, res) => {
     if (!/^[a-f0-9-]{10,80}$/i.test(req.params.id)) {
