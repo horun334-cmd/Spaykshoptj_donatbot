@@ -208,18 +208,35 @@ function getPrice(p){
  return value>100?value/100:value;
 }
 function money(v){return v===null?'—':v.toFixed(2)+' '+t('currency')}
+
 function normalize(data){
- let list=Array.isArray(data)?data:(data.products||data.data||data.items||[]);
- if(!Array.isArray(list))return [];
+ const list=Array.isArray(data)
+  ? data
+  : (data.products||data.data||data.items||[]);
+
+ if(!Array.isArray(list)) return [];
+
  const out=[];
+
  list.forEach(item=>{
-  if(item.slug && item.slug!=='free-fire-cis')return;
-  const variants=item.variants||item.packages||item.items;
-  if(Array.isArray(variants)){variants.forEach(v=>out.push({...v,product_title:item.title||'Free Fire',slug:item.slug}));}
-  else if(item.variant_id||item.id)out.push(item);
+  if(item.slug!=='free-fire-cis') return;
+
+  const packs=item.packs||item.variants||item.packages||item.items;
+
+  if(!Array.isArray(packs)) return;
+
+  packs.forEach(pack=>{
+   out.push({
+    ...pack,
+    product_title:item.title||'Free Fire',
+    slug:item.slug
+   });
+  });
  });
+
  return out.filter(p=>getId(p));
 }
+  
 async function loadProducts(){
  $('products').innerHTML='<div class="loading"><span class="spinner"></span>'+t('loading')+'</div>';
  try{
