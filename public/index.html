@@ -60,6 +60,18 @@ a,button{font:inherit}button{cursor:pointer;color:inherit;border:0}.app{position
       <div class="search"><span>⌕</span><input id="searchInput" type="search" data-placeholder="search" placeholder="Поиск товара..."></div>
       <div class="products" id="products"><div class="loading"><span class="spinner"></span>Загрузка каталога...</div></div>
     </section>
+<div class="admin-images" id="adminImages">
+  <h3>🖼️ Управление фотографиями</h3>
+  <input id="imageAdminKey" type="password" placeholder="Ключ администратора">
+  <select id="imageProductSelect">
+    <option value="">Выберите товар</option>
+  </select>
+  <input id="productImageFile" type="file" accept="image/jpeg,image/png,image/webp">
+  <button type="button" id="uploadProductImage">Загрузить / заменить фото</button>
+  <button type="button" id="deleteProductImage">Удалить фото</button>
+  <p id="imageAdminStatus"></p>
+</div>
+    
 
     <section id="cart" class="view">
       <div class="section-head"><div><h2 data-i18n="cartTitle">Корзина</h2><p data-i18n="cartSub">Проверь товары перед заказом</p></div></div>
