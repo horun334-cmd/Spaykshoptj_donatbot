@@ -280,6 +280,7 @@ async function loadProducts(){
   const data=await res.json();products=normalize(data);
   if(!products.length)throw new Error('No Free Fire variants found');
   renderProducts();
+  initImageAdmin();
  }catch(err){console.error(err);$('products').innerHTML='<div class="error">'+t('loadError')+'</div>'}
 }
 function renderProducts(){
