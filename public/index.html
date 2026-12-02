@@ -154,7 +154,9 @@ function applyLang(){
  $('langBtn').textContent=lang==='ru'?'РУС / TJ':'TJ / РУС';
  $('searchInput').value=$('searchInput').value;
  
-async function loadProductImages(){
+async function loadProductImages(){, 
+renderProducts();renderCart();renderOrders();updateProfile();
+}
   try{
     const r=await fetch('/api/product-images');
     if(!r.ok)throw new Error('Images error');
