@@ -275,7 +275,6 @@ async function loadProducts(){
   const data=await res.json();products=normalize(data);
   if(!products.length)throw new Error('No Free Fire variants found');
   renderProducts();
-  initImageAdmin();
  }catch(err){console.error(err);$('products').innerHTML='<div class="error">'+t('loadError')+'</div>'}
 }
 function renderProducts(){
@@ -283,10 +282,27 @@ function renderProducts(){
  const q=$('searchInput').value.trim().toLowerCase();
  const list=products.filter(p=>(category==='all'||classify(p)===category)&&((getTitle(p)+' '+(p.product_title||'')).toLowerCase().includes(q)));
  if(!list.length){$('products').innerHTML='<div class="error">'+(products.length?t('noProducts'):t('loading'))+'</div>';return}
+
  $('products').innerHTML=list.map((p,i)=>{
-  const kind=classify(p),emoji=kind==='vouchers'?'🎟️':kind==='passes'?'🚀':'💎';
-  const price=getPrice(p),id=String(getId(p)).replace(/"/g,'');
-  return `<article class="product" style="animation-delay:${Math.min(i,10)*35}ms"><span class="tag">${kind==='vouchers'?t('vouchers'):kind==='passes'?t('passes'):t('diamonds')}</span><div class="picon">${emoji}</div><h3>${escapeHtml(getTitle(p))}</h3><div class="pmeta">FREE FIRE • ${kind==='vouchers'?t('voucherLabel'):kind==='passes'?t('passLabel'):t('diamondsLabel')}</div><div class="pfoot"><div class="price">${money(price)}</div><button class="add" data-add="${escapeHtml(id)}" type="button" aria-label="Add">+</button></div></article>`;
+  const kind=classify(p);
+  const emoji=kind==='vouchers'?'🎟️':kind==='passes'?'🚀':'💎';
+  const price=getPrice(p);
+  const id=String(getId(p)).replace(/"/g,'');
+  const images=window.productImages||{};
+  const image=images[id]?.url||images[id]||'';
+
+  return `<article class="product" style="animation-delay:${Math.min(i,10)*35}ms">
+   <span class="tag">${kind==='vouchers'?t('vouchers'):kind==='passes'?t('passes'):t('diamonds')}</span>
+   <div class="picon" style="width:100%;height:90px">
+    ${image?`<img src="${escapeHtml(image)}" style="width:100%;height:100%;object-fit:contain">`:emoji}
+   </div>
+   <h3>${escapeHtml(getTitle(p))}</h3>
+   <div class="pmeta">FREE FIRE</div>
+   <div class="pfoot">
+    <div class="price">${money(price)}</div>
+    <button class="add" data-add="${escapeHtml(id)}" type="button">+</button>
+   </div>
+  </article>`;
  }).join('');
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
