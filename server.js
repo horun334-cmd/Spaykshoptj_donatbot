@@ -56,6 +56,7 @@ app.post("/api/orders",upload.single("receipt"),async(req,res)=>{
 });
 app.get("/health",(req,res)=>res.json({ok:true}));
 
+
 app.get("/api/topup/products", async (req, res) => {
   const key = process.env.TOPUP_API_KEY;
 
@@ -63,6 +64,64 @@ app.get("/api/topup/products", async (req, res) => {
     return res.status(503).json({
       error: "TOPUP_API_KEY не настроен"
     });
+  }
+
+  try {
+    const response = await fetch(
+      "https://topup.tj/api/partner-api/v1/products",
+      {
+        method: "GET",
+        headers: {
+          "X-Api-Key": key,
+          "Accept": "application/json"
+        }
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      return res.status(response.status).json({
+        error: "Ошибка Topup.tj",
+        detail: data
+      });
+    }
+
+    if (Array.isArray(data.products)) {
+      data.products = data.products.map(product => ({
+        ...product,
+        packs: (product.packs || []).map(pack => {
+          const wholesale = Number(pack.wholesale_minor);
+          const minimum = Number(pack.min_retail_minor);
+
+          if (
+            !Number.isSafeInteger(wholesale) ||
+            !Number.isSafeInteger(minimum)
+          ) {
+            return { ...pack, retail_minor: null };
+          }
+
+          return {
+            ...pack,
+            retail_minor: Math.max(
+              Math.ceil(wholesale * 1.15),
+              minimum
+            )
+          };
+        })
+      }));
+    }
+
+    res.json(data);
+
+  } catch (error) {
+    console.error("Topup API error:", error);
+    res.status(502).json({
+      error: "Не удалось связаться с Topup.tj"
+    });
+  }
+});
+
   }
 
   try {
